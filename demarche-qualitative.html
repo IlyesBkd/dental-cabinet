@@ -78,6 +78,13 @@
   @media (max-width: 820px) { .rowitem, .rowitem--rev { grid-template-columns: 1fr; } .rowitem--rev .rowitem__media { order: 0; } }
   .rowitem__body ul { margin-top: 14px; padding-left: 18px; color: rgba(255,255,255,.7); font-size: 21px; line-height: 1.8; max-width: 52ch; }
   .rowitem__note { margin-top: 14px; font-size: 18px; font-style: italic; color: rgba(255,255,255,.5); }
+  .dlbtn { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 14px 22px; border-radius: 999px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; font-size: 17px; font-weight: 600; text-decoration: none;
+    transition: background .25s, border-color .25s, transform .25s; }
+  .dlbtn:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.32); transform: translateY(-2px); }
+  .dlbtn:focus-visible { outline: 2px solid var(--blue-l); outline-offset: 3px; }
+  .dlbtn svg { width: 20px; height: 20px; flex: none; color: var(--blue-l); }
+  .dlbtn small { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.5); }
 
   /* Table honoraires — carte verre */
   .pricecard { max-width: 1180px; margin: clamp(52px,7vw,92px) auto 0; border-radius: 22px; padding: clamp(10px,1.6vw,20px) clamp(18px,2.4vw,30px);
@@ -185,7 +192,7 @@
       </div>
       <div class="rowitem" data-reveal="fade">
         <div class="rowitem__media" data-reveal="scale"><img src="images/cabinet/dialogue-praticienne-patiente.jpg" alt="Une praticienne échange avec sa patiente avant le soin" loading="lazy"></div>
-        <div class="rowitem__body" data-reveal="up"><span class="rowitem__num">03 / 04</span><h2>Dialogue</h2><p>Pour une prise en charge optimale de votre santé bucco-dentaire, il est nécessaire d'informer votre praticien sur votre état de santé générale ainsi que sur les traitements médicamenteux actuels ou passés.</p><p class="rowitem__note">Un questionnaire médical est à télécharger et à remettre à votre praticien lors de votre premier rendez-vous.</p></div>
+        <div class="rowitem__body" data-reveal="up"><span class="rowitem__num">03 / 04</span><h2>Dialogue</h2><p>Pour une prise en charge optimale de votre santé bucco-dentaire, il est nécessaire d'informer votre praticien sur votre état de santé générale ainsi que sur les traitements médicamenteux actuels ou passés.</p><p class="rowitem__note">Un questionnaire médical est à télécharger et à remettre à votre praticien lors de votre premier rendez-vous.</p><a class="dlbtn" href="documents/questionnaire-medical.pdf" download="Questionnaire-medical-cabinet-dentaire-Villabe.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Télécharger le questionnaire médical <small>PDF · 307 Ko</small></a></div>
       </div>
       <div class="rowitem rowitem--rev" data-reveal="fade">
         <div class="rowitem__media" data-reveal="scale"><img src="images/cabinet/accueil.jpg" alt="Accueil du cabinet, orthodontie et chirurgie dentaire" loading="lazy"></div>
