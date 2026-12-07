@@ -311,7 +311,12 @@ html.nav-open, html.nav-open body { overflow: hidden !important; touch-action: n
   .pricerow { flex-direction: column; align-items: flex-start; gap: 4px; }
   .faq__q { gap: 12px !important; }
   .faq__a p { padding-right: 8px !important; }
-  .team__grid .tcard { flex: 1 1 100%; max-width: none; }
+  /* 2 cartes par ligne : en pleine largeur les portraits étaient démesurés */
+  .team__grid { gap: 12px; }
+  .team__grid .tcard { flex: 1 1 calc(50% - 6px); max-width: calc(50% - 6px); }
+  .tcard__info { padding: 12px 12px !important; }
+  .tcard__info b { font-size: 17px !important; }
+  .tcard__info span { font-size: 14px !important; }
   .expand { height: 130vh; }
 }
 
@@ -324,3 +329,54 @@ html.nav-open, html.nav-open body { overflow: hidden !important; touch-action: n
   .faq__a p { font-size: 18px !important; }
   .faq__q h3 { font-size: 18px !important; }
 }
+
+/* ---------------------------------------------------------------------
+   12. EMPLACEMENTS PHOTO EN ATTENTE (placeholders)
+   À remplacer par la vraie photo dès réception (même cadre, même ratio).
+   --------------------------------------------------------------------- */
+.ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 100%; padding: 16px; text-align: center;
+  border-radius: inherit; border: 1.5px dashed rgba(159,192,240,.45);
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 14px, rgba(255,255,255,.07) 14px 28px), #10233F;
+  color: rgba(255,255,255,.62); font-size: 15px; font-weight: 600; letter-spacing: .04em;
+}
+.ph svg { color: #9FC0F0; opacity: .8; }
+.tcard--ph .ph { padding-bottom: 72px; }
+.gal__ph { position: relative; overflow: hidden; border-radius: 18px; width: 100%; height: 100%; box-shadow: 0 24px 48px -30px rgba(0,0,0,.6); }
+.gal__ph .gal__cap { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------------
+   13. ASSISTANTES — même mise en scène que les praticiens (cadre bleu)
+   --------------------------------------------------------------------- */
+.staff__grid { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 30px; }
+.staff { flex: 0 1 188px; text-align: center; }
+.staff__frame { position: relative; width: 100%; aspect-ratio: 3/4; }
+.staff__backdrop { position: absolute; right: -12px; bottom: -12px; width: 80%; height: 80%; background: var(--blue, #1E3A8A); border-radius: 20px; }
+.staff:nth-child(even) .staff__backdrop { right: auto; left: -12px; }
+.staff__img, .staff__frame .ph { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 18px; box-shadow: 0 34px 60px -34px rgba(0,0,0,.6); }
+.staff__name { margin-top: 26px; font-size: 21px; font-weight: 700; color: #fff; }
+.staff__role { margin-top: 4px; font-size: 16.5px; color: var(--blue-l, #9FC0F0); }
+@media (max-width: 560px) {
+  .staff__grid { gap: 36px 22px; }
+  .staff { flex: 0 1 calc(50% - 11px); }
+  .staff__backdrop { right: -8px; bottom: -8px; border-radius: 16px; }
+  .staff:nth-child(even) .staff__backdrop { left: -8px; }
+  .staff__name { margin-top: 18px; font-size: 18px; }
+  .staff__role { font-size: 14.5px; }
+}
+
+/* ---------------------------------------------------------------------
+   14. DIAPORAMA (haut de la page Histoire) — fondu entre deux photos
+   --------------------------------------------------------------------- */
+.slides { position: relative; }
+.slides > * { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.slides > .is-on { opacity: 1; }
+.slides__dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
+.slides__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; transition: background .3s, transform .3s; }
+.slides__dots button[aria-current="true"] { background: #fff; transform: scale(1.25); }
+.slides__dots button::after { content: ""; position: absolute; inset: -12px; }
+.slides__dots button { position: relative; }
+.slides__label { position: absolute; left: 14px; top: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: rgba(10,25,47,.65); backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .slides > * { transition: none; } }
+.prac__img.ph { border-radius: 22px; }
